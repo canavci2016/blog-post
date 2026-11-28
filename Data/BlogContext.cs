@@ -12,5 +12,6 @@ namespace TodoApi.Data
 
     public DbSet<Blog> Blogs { get; set; }
     public DbSet<Post> Posts { get; set; }
+    public DbSet<User> Users { get; set; }
   }
 }
