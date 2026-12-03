@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TodoApi.Data;
 using TodoApi.Middlewares;
+using TodoApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,13 @@ builder.Services
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
+
+builder.Services.Configure<JwtSettings>(
+    builder.Configuration.GetSection("Jwt")
+);
+builder.Services.AddScoped<
+    IJwtTokenService, JwtTokenService
+>();
 
 
 var dbPath = Path.Join(
