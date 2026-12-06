@@ -17,6 +17,6 @@ namespace TodoApi.Models
 
     public DateTime CreatedTimestamp { get; set; }
 
-
+    public string PasswordHash { get; set; } = string.Empty;
   }
 }

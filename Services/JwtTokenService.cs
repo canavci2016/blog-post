@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
 namespace TodoApi.Services
@@ -12,9 +13,9 @@ namespace TodoApi.Services
   public class JwtTokenService : IJwtTokenService
   {
     private readonly JwtSettings _settings;
-    public JwtTokenService(JwtSettings settings)
+    public JwtTokenService(IOptions<JwtSettings> settings)
     {
-      _settings = settings;
+      _settings = settings.Value;
     }
     public string GenerateToken(Guid userId)
     {

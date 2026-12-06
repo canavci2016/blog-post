@@ -1,9 +1,12 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using TodoApi.Data;
 using TodoApi.Middlewares;
+using TodoApi.Models;
+using TodoApi.Seeders;
 using TodoApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -43,6 +46,15 @@ builder.Services.AddScoped<
     IJwtTokenService, JwtTokenService
 >();
 
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UserSeeder>();
+
+
+
+builder.Services.AddScoped<
+    IPasswordHasher<User>, PasswordHasher<User>
+>();
+
 
 var dbPath = Path.Join(
     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -54,6 +66,15 @@ builder.Services.AddDbContext<BlogContext>(options =>
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+  var seeder = scope.ServiceProvider
+      .GetRequiredService<UserSeeder>();
+
+  await seeder.SeedAsync();
+}
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
